@@ -29,7 +29,6 @@ user_id_counter = 1
 def create_user(user_data: UserCreate):
     global user_id_counter
 
-    # Проверка уникальности email
     if any(u.email == user_data.email for u in users):
         raise HTTPException(status_code=400, detail="Email already exists")
 
