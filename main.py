@@ -4,6 +4,7 @@ from typing import List
 
 app = FastAPI(title="User Balance Service")
 
+
 class UserCreate(BaseModel):
     name: str = Field(..., min_length=1, max_length=100)
     email: EmailStr
@@ -22,7 +23,6 @@ class TransferRequest(BaseModel):
 
 users: List[User] = []
 user_id_counter = 1
-
 
 
 @app.post("/users", response_model=User)
